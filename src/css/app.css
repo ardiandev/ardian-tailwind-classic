@@ -1,0 +1,78 @@
+/* Inject Tailwind v4 */
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Tell Tailwind where to look for your utility classes. */
+@source "../../*.php";
+@source "../../**/*.php";
+@source "../js/**/*.js";
+
+/* Tailwind v4 Configuration Block */
+@theme {
+  --color-primary: #181C14;
+  --color-secondary: #3C3D37;
+  --color-tertiary: #697565;
+  --color-neutral: #ECDFCC;
+
+  --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Playfair Display", ui-serif, Georgia, serif;
+}
+
+/* Custom Base Styles */
+@layer base {
+  @font-face {
+    font-family: 'Lato';
+    src: url('../assets/fonts/Lato/Lato-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Lato';
+    src: url('../assets/fonts/Lato/Lato-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Lato';
+    src: url('../assets/fonts/Lato/Lato-Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Playfair Display';
+    src: url('../assets/fonts/Playfair_Display/PlayfairDisplay-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Playfair Display';
+    src: url('../assets/fonts/Playfair_Display/PlayfairDisplay-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Playfair Display';
+    src: url('../assets/fonts/Playfair_Display/PlayfairDisplay-Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Safelist for JS Animations */
+.opacity-100 { opacity: 1; }
+.translate-y-0 { transform: translateY(0px); }
